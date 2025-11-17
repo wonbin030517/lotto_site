@@ -1,0 +1,16 @@
+# Virtual Environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Django/DB Files
+db.sqlite3
+/mysite/__pycache__/
+
+# Docker Volumes (Postgres data)
+db_data/
+
+# IDE files
+.vscode/

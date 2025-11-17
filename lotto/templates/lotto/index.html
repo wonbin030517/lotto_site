@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Lotto - 로또 구매</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        .container { max-width: 600px; margin: auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .form-section { margin-bottom: 20px; padding: 10px; border: 1px solid #eee; }
+        .results-section { background-color: #f9f9f9; padding: 10px; }
+        .status { color: blue; font-weight: bold; }
+        .manual-inputs input { width: 40px; margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>로또 구매 페이지</h1>
+
+        <h2 class="status">현재 {{ pending_count }}장 당첨 번호 추첨 전입니다.</h2>
+
+        <hr>
+
+        <form action="" method="post">
+            {% csrf_token %}
+
+            <div class="form-section">
+                <h3>자동 구매</h3>
+                <p>버튼을 누르면 1장이 자동 발급됩니다.</p>
+                <button type="submit" name="action" value="auto">자동 구매하기</button>
+            </div>
+        </form>
+
+        <form action="" method="post">
+            {% csrf_token %}
+            <div class="form-section">
+                <h3>수동 구매</h3>
+                <p>1~45 사이의 숫자 6개를 입력하세요.</p>
+                <div class="manual-inputs">
+                    <input type="number" name="num1" min="1" max="45" required>
+                    <input type="number" name="num2" min="1" max="45" required>
+                    <input type="number" name="num3" min="1" max="45" required>
+                    <input type="number" name="num4" min="1" max="45" required>
+                    <input type="number" name="num5" min="1" max="45" required>
+                    <input type="number" name="num6" min="1" max="45" required>
+                </div>
+                <button type"submit" name="action" value="manual">수동 구매하기</button>
+            </div>
+        </form>
+
+        <hr>
+
+        <div class="results-section">
+            <h2>최근 추첨 결과</h2>
+            
+            {% if last_draw %}
+                <p><strong>추첨 번호:</strong> {{ last_draw.numbers }} + 보너스: {{ last_draw.bonus }}</p>
+                
+                <ul>
+                    <li>1등: {{ rank_1 }} 개</li>
+                    <li>2등: {{ rank_2 }} 개</li>
+                    <li>3등: {{ rank_3 }} 개</li>
+                    <li>4등: {{ rank_4 }} 개</li>
+                    <li>5등: {{ rank_5 }} 개</li>
+                    <li>낙첨: {{ rank_fail }} 개</li>
+                </ul>
+
+            {% else %}
+                <p>아직 추첨 결과가 없습니다.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

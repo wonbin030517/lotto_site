@@ -1,0 +1,12 @@
+<h1>관리자 추첨 페이지</h1>
+
+<h2>현재 추첨 대기 중인 티켓: {{ pending_count }}장</h2>
+
+<p>아래 버튼을 누르면 현재 대기 중인 모든 티켓에 대한 추첨을 즉시 실행합니다.</p>
+
+<form action="" method="post">
+    {% csrf_token %}
+    <button type="submit" style="font-size: 20px; padding: 10px;">
+        추첨 실행하기
+    </button>
+</form>

@@ -1,0 +1,16 @@
+<h1>추첨 결과 리포트</h1>
+
+<p><strong>총 {{ total_sold }}장</strong>의 티켓을 추첨했습니다.</p>
+<p><strong>당첨 번호:</strong> {{ win_info }}</p>
+
+<h2>당첨 통계</h2>
+<ul>
+    <li>1등: {{ results.1 | default:0 }} 명</li>
+    <li>2등: {{ results.2 | default:0 }} 명</li>
+    <li>3등: {{ results.3 | default:0 }} 명</li>
+    <li>4등: {{ results.4 | default:0 }} 명</li>
+    <li>5등: {{ results.5 | default:0 }} 명</li>
+    <li>낙첨: {{ results.fail | default:0 }} 명</li>
+</ul>
+
+<a href="{% url 'admin_draw' %}">돌아가기</a>
